@@ -34,61 +34,36 @@
 
 # Study Log
 
-## 2026-12-17 — Setting up the development environment
+## 2026-12-17: Setup + first app (Advice app)
 
-### CodeSandbox vs. local setup
+### Setup
 
-- **CodeSandbox** (codesandbox.io) is an online editor that runs React in the browser with no setup. Lecturers recommend it so beginners can skip installation.
-- I use **VS Code locally** instead, which is what most developers use every day.
+- Local VS Code instead of CodeSandbox. **Node.js** runs the dev tools (`npm`, dev server, JSX → JS); the browser runs the app.
+- **React 18 + react-scripts 5** (lecturer uses react-scripts 4, which crashes on Node 17+).
+- One folder per project. Run it with `cd my-first-react-app && npm start`.
+- `index.js` renders `<App />`; `App.js` holds the component.
+- Console on Mac: `⌘ + ⌥ + J` (Chrome).
 
-### Why Node.js is needed
+### What I built in `App.js`
 
-- The **browser** runs the finished React app.
-- **Node.js** runs the development tools:
-  - `npm` downloads packages (React, react-scripts, ...)
-  - `npm start` runs a local dev server with auto-reload
-  - Converts JSX (`<h1>Hello</h1>`) into plain JavaScript the browser understands
-- Check the version with `node -v` (mine: v24).
+An app that fetches random advice and counts how many I've received.
 
-### Project setup (matching the lecturer)
-
-- Lecturer uses **React 18** + **react-scripts 4**.
-- I use **React 18** + **react-scripts 5**, because react-scripts 4 crashes on Node 17+ (OpenSSL error). The React code is the same.
-- Each course project lives in **its own folder** with its own `package.json`:
-
-```
-the_ultimate_react_course/
-├── README.md
-└── my-first-react-app/
-    ├── package.json
-    ├── public/index.html   ← page React renders into (<div id="root">)
-    └── src/
-        ├── index.js        ← starts React and renders <App />
-        └── App.js          ← main component
-```
-
-### Running a project
-
-```bash
-cd my-first-react-app   # the root folder is NOT a project
-npm install             # first time only
-npm start               # opens http://localhost:3000
-```
-
-- Do **not** run `npm audit fix --force`, because it can break react-scripts.
-
-### index.js and App.js
-
-- `App.js` defines a component and exports it: `export default App;`
-- `index.js` imports it (`import App from "./App";`) and renders it with `ReactDOM.createRoot(...).render(<App />)`.
-
-### Reading console.log (browser DevTools on Mac)
-
-| Browser       | Console shortcut |
-| ------------- | ---------------- |
-| Chrome / Edge | `⌘ + ⌥ + J`      |
-| Firefox       | `⌘ + ⌥ + K`      |
-| Safari        | `⌘ + ⌥ + C`      |
-
-- `console.log` output appears in the **browser** console, not the VS Code terminal.
-- Logs show **twice** in development because of `<React.StrictMode>`. This is normal.
+- **`useState`** stores data that re-renders the UI when changed.
+  ```js
+  const [count, setCount] = useState(0);
+  setCount((prev) => prev + 1); // update based on previous value
+  ```
+- **`fetch` + `async/await`** gets data from an API.
+  ```js
+  const res = await fetch("https://api.adviceslip.com/advice");
+  const data = await res.json(); // data.slip.advice
+  ```
+- **`useEffect`** runs code after render. An empty `[]` means "run once when the page loads".
+  ```js
+  useEffect(function () {
+    getAdvice();
+  }, []);
+  ```
+- **Events**: `<button onClick={getAdvice}>` (pass the function, don't call it).
+- **Props**: `<Message count={count} />` → `props.count` inside `Message`.
+- Note: in development, `<React.StrictMode>` runs effects twice, so the count may start at 2.
