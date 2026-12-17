@@ -42,7 +42,7 @@
 - **React 18 + react-scripts 5** (lecturer uses react-scripts 4, which crashes on Node 17+).
 - One folder per project. Run it with `cd my-first-react-app && npm start`.
 - `index.js` renders `<App />`; `App.js` holds the component.
-- Console on Mac: `⌘ + ⌥ + J` (Chrome).
+- Console on Mac: `⌘ + ⌥ + C` (Safari; enable via Settings → Advanced → "Show features for web developers").
 
 ### What I built in `App.js`
 
