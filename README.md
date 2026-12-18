@@ -67,3 +67,26 @@ An app that fetches random advice and counts how many I've received.
 - **Events**: `<button onClick={getAdvice}>` (pass the function, don't call it).
 - **Props**: `<Message count={count} />` → `props.count` inside `Message`.
 - Note: in development, `<React.StrictMode>` runs effects twice, so the count may start at 2.
+
+## 2026-12-18: Why React (concepts)
+
+### Vanilla JS vs React
+
+- **Vanilla JS is imperative.** You find DOM elements and update them by hand. As the app grows, the UI and the data easily get out of sync.
+- **React is declarative.** You describe the UI as a function of state using components and JSX, and React updates the DOM whenever the state changes.
+  ```js
+  // Vanilla: update the DOM yourself
+  document.querySelector(".count").textContent = count;
+  // React: just render the state
+  <p>{count}</p>
+  ```
+
+### Server-side vs front-end web
+
+- **Server-side rendering:** the server builds the full HTML for every request (PHP, WordPress), and the browser just shows it.
+- **Client-side (SPA):** the server sends almost-empty HTML plus a JS bundle. JS builds the UI in the browser and fetches data from APIs as JSON. A React app works this way by default.
+- Frameworks like Next.js combine both approaches again.
+
+### Setup
+
+- VS Code + Node.js + Chrome. Chrome console on Mac: `⌘ + ⌥ + J`.
