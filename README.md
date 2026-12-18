@@ -68,7 +68,7 @@ An app that fetches random advice and counts how many I've received.
 - **Props**: `<Message count={count} />` → `props.count` inside `Message`.
 - Note: in development, `<React.StrictMode>` runs effects twice, so the count may start at 2.
 
-## 2026-12-18: Why React (concepts)
+## 2026-12-18: Why React + Pure React (01-pure-react)
 
 ### Vanilla JS vs React
 
@@ -90,3 +90,25 @@ An app that fetches random advice and counts how many I've received.
 ### Setup
 
 - VS Code + Node.js + Chrome. Chrome console on Mac: `⌘ + ⌥ + J`.
+- Course plan: Create React App for tutorials/experiments, **Vite** for the final apps. One lowercase folder per app.
+- `node_modules` stays local (root `.gitignore`). Commit `package.json` + `package-lock.json`; `npm install` rebuilds it.
+
+### What I built in `01-pure-react/index.html`
+
+A clock with no build tool: React 18 is loaded from `<script>` tags, and there's no JSX.
+
+- **`React.createElement`** is what JSX compiles to.
+  ```js
+  React.createElement("header", null, `Hello React! It's ${time}`);
+  ```
+- **`setInterval(fn, ms)`** runs `fn` every `ms` milliseconds and returns an id; `clearInterval(id)` stops it.
+- **`useEffect` cleanup**: the returned function runs when the component is removed, not right away.
+  ```js
+  React.useEffect(function () {
+    const intervalId = setInterval(function () {
+      setTime(new Date().toLocaleTimeString());
+    }, 1000);
+    return () => clearInterval(intervalId);
+  }, []);
+  ```
+- Note: closing or reloading the tab stops all intervals. Cleanup matters when a component disappears but the page stays open. State is lost on unmount anyway, so keep lasting data outside the component (parent or `localStorage`), or save a timestamp.
